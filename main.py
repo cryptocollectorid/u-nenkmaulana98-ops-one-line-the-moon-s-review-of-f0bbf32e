@@ -16,6 +16,9 @@ LINE = (
 
 
 def main() -> None:
+    assert "\n" not in LINE and len(LINE) <= 140, (
+        "entry must be a single line of at most 140 characters"
+    )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
